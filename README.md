@@ -32,7 +32,7 @@ npm run dev
 Открыть адрес, показанный Vite. API и изображения проксируются на порт 5080. Swagger: http://localhost:5080/swagger.
 
 ## Учёт качества
-Область: выбор компонентов, стоимость, сокеты, память, питание, длина видеокарты и представление результатов. Идентификаторы FR и TC сохранены из лабораторных работ. Тест-кейсы в Issues являются спецификациями проверок; сам перенос не означает их успешное выполнение. Дефекты с пометкой «анализ кода» требуют повторной проверки на стенде.
+Область: выбор компонентов, стоимость, сокеты, память, питание, длина видеокарты и представление результатов. Идентификаторы FR и TC сохранены из лабораторных работ. В Issues приведены условия, шаги, ожидаемые и фактические результаты проверок. Требования оформлены пользовательскими историями с критериями приёмки.
 
 Рекомендательная подсистема для дальнейшего развития ВКР не заявляется как реализованная функция текущего прототипа.
 
@@ -42,12 +42,25 @@ npm run dev
 
 | Требование | Тест-кейсы | Связанные дефекты |
 |---|---|---|
-| [FR-11: выбор и стоимость](https://github.com/SirNameless7/pcbuilder-client-server/issues/1) | [TC-050](https://github.com/SirNameless7/pcbuilder-client-server/issues/6), [TC-051](https://github.com/SirNameless7/pcbuilder-client-server/issues/7) | [BUG-02](https://github.com/SirNameless7/pcbuilder-client-server/issues/15) |
+| [FR-11: выбор и стоимость](https://github.com/SirNameless7/pcbuilder-client-server/issues/1) | [TC-050](https://github.com/SirNameless7/pcbuilder-client-server/issues/6), [TC-051](https://github.com/SirNameless7/pcbuilder-client-server/issues/7) | [BUG-02](https://github.com/SirNameless7/pcbuilder-client-server/issues/15), [BUG-04](https://github.com/SirNameless7/pcbuilder-client-server/issues/17) |
 | [FR-12: сокеты и память](https://github.com/SirNameless7/pcbuilder-client-server/issues/2) | [TC-058](https://github.com/SirNameless7/pcbuilder-client-server/issues/8), [TC-059](https://github.com/SirNameless7/pcbuilder-client-server/issues/9), [TC-060](https://github.com/SirNameless7/pcbuilder-client-server/issues/10) | [BUG-02](https://github.com/SirNameless7/pcbuilder-client-server/issues/15) |
-| [FR-13: питание](https://github.com/SirNameless7/pcbuilder-client-server/issues/3) | [TC-058](https://github.com/SirNameless7/pcbuilder-client-server/issues/8), [TC-062](https://github.com/SirNameless7/pcbuilder-client-server/issues/11), [TC-065](https://github.com/SirNameless7/pcbuilder-client-server/issues/12) | — |
+| [FR-13: питание](https://github.com/SirNameless7/pcbuilder-client-server/issues/3) | [TC-058](https://github.com/SirNameless7/pcbuilder-client-server/issues/8), [TC-062](https://github.com/SirNameless7/pcbuilder-client-server/issues/11), [TC-065](https://github.com/SirNameless7/pcbuilder-client-server/issues/12) | [BUG-03](https://github.com/SirNameless7/pcbuilder-client-server/issues/16) |
 | [FR-14: габариты GPU](https://github.com/SirNameless7/pcbuilder-client-server/issues/4) | [TC-070](https://github.com/SirNameless7/pcbuilder-client-server/issues/13) | — |
-| [FR-15: результат анализа](https://github.com/SirNameless7/pcbuilder-client-server/issues/5) | [TC-058](https://github.com/SirNameless7/pcbuilder-client-server/issues/8) | [BUG-01](https://github.com/SirNameless7/pcbuilder-client-server/issues/14) |
+| [FR-15: результат анализа](https://github.com/SirNameless7/pcbuilder-client-server/issues/5) | [TC-058](https://github.com/SirNameless7/pcbuilder-client-server/issues/8) | [BUG-01](https://github.com/SirNameless7/pcbuilder-client-server/issues/14), [BUG-03](https://github.com/SirNameless7/pcbuilder-client-server/issues/16), [BUG-04](https://github.com/SirNameless7/pcbuilder-client-server/issues/17) |
 
 ## Состояние проверок
 
-Созданы 5 карточек требований, 8 основных тест-кейсов и 2 карточки дефектов. Тесты при переносе не запускались. Оба дефекта выявлены анализом исходного кода; шаги для подтверждения на стенде приведены в карточках.
+Лабораторная работа №7: оформлены 5 пользовательских историй, выполнены 8 основных тест-кейсов, зарегистрированы 4 подтверждённых дефекта.
+
+Прогон 27.11.2026 включает 12 API-сценариев: 10 соответствуют ожидаемому поведению, 2 выявляют дефекты обработки некорректного состава. Проверки интерфейса подтвердили выбор и удаление компонентов, пересчёт стоимости, сообщения о совместимости, ошибках и предупреждениях. Обнаружены нулевое потребление в сводке и обрезание интерфейса при ширине 390 px.
+
+01.12.2026 пройдена проверка недоступности сервера: показано сообщение об ошибке, выбранный компонент сохранён.
+
+- [Журнал API, тестовые данные и снимки интерфейса](https://github.com/user-attachments/files/35644036/Lab7-evidence.zip).
+- [Проверка недоступности сервера и снимок результата](https://github.com/SirNameless7/pcbuilder-client-server/issues/5).
+- [BUG-01: неизвестные ID](https://github.com/SirNameless7/pcbuilder-client-server/issues/14).
+- [BUG-02: несколько компонентов одной категории](https://github.com/SirNameless7/pcbuilder-client-server/issues/15).
+- [BUG-03: 0 Вт в сводке](https://github.com/SirNameless7/pcbuilder-client-server/issues/16).
+- [BUG-04: узкий экран](https://github.com/SirNameless7/pcbuilder-client-server/issues/17).
+
+Все четыре дефекта остаются открытыми; исправление и повторное тестирование ещё не выполнены.
