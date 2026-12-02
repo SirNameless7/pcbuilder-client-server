@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-02T12:42:45.465Z",
+  "base": "http://localhost:5173",
+  "results": [
+    {
+      "id": "LAYOUT-01",
+      "passed": true
+    },
+    {
+      "id": "LAYOUT-02",
+      "passed": true
+    },
+    {
+      "id": "LAYOUT-03",
+      "passed": true
+    },
+    {
+      "id": "CASE-01-empty-build",
+      "passed": true
+    },
+    {
+      "id": "CASE-02-select-remove",
+      "passed": true
+    },
+    {
+      "id": "CASE-03-empty-cart",
+      "passed": true
+    }
+  ]
+}
